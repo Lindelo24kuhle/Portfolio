@@ -1,6 +1,6 @@
-# MarketPulse — Automated Market Intelligence
+# MarketPulse — Market Data and Analytics
 
-MarketPulse is a portfolio project demonstrating data ingestion, scheduled automation, algorithmic analysis, Java programming and interactive JavaScript visualisation.
+MarketPulse is a web dashboard for following digital asset prices, viewing historical trends and exploring simple technical indicators.
 
 ## Features
 - Daily market snapshots collected from the public CoinGecko API.
@@ -8,7 +8,7 @@ MarketPulse is a portfolio project demonstrating data ingestion, scheduled autom
 - Responsive dashboard with asset cards and historical price charts.
 - Simple moving average (SMA) and relative strength index (RSI) indicators in JavaScript.
 - Separate Java 17/Maven module implementing SMA and RSI, with JUnit tests.
-- Transparent source attribution and educational-only signal labels.
+- Clean, responsive interface with market photography and clear data presentation.
 
 ## Tech stack
 HTML5 · CSS3 · JavaScript · Chart.js · Python 3 · Java 17 · Maven · GitHub Actions · CoinGecko API
@@ -27,7 +27,7 @@ The first dashboard snapshot is populated when the data script or scheduled work
 - **RSI:** momentum oscillator derived from average gains and losses over a configurable period.
 
 ## Data and limitations
-Market data is provided by CoinGecko and is subject to its availability, rate limits and terms. The scheduled workflow refreshes the committed JSON snapshot once per day. This is not a real-time trading system, financial product, or investment recommendation. Signals are educational and should not be used as instructions to buy or sell assets.
+Market data is provided by CoinGecko and is subject to its availability, rate limits and terms. The scheduled workflow refreshes the committed JSON snapshot once per day. This is an educational market analytics project, not a real-time trading system or investment recommendation. Signals should not be used as instructions to buy or sell assets.
 
 ## Roadmap
 - Add additional asset classes and configurable watchlists.
