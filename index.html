@@ -3,32 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MarketPulse is an automated cryptocurrency market analytics dashboard with technical indicators and historical data.">
-  <title>MarketPulse | Market Intelligence</title>
+  <meta name="description" content="MarketPulse brings daily market data, price charts and clear technical indicators into one simple dashboard.">
+  <title>MarketPulse | Market overview</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">M</span><span>Market<span class="accent">Pulse</span></span></a>
-    <div class="topbar-right"><span class="live-dot"></span><span>MARKET DATA</span><span class="updated" id="updatedAt">Loading…</span></div>
+    <nav class="topbar-right" aria-label="Main navigation"><a href="#markets">Markets</a><a href="#analysis">Analysis</a><a href="#about">About</a><span class="market-status"><span class="live-dot"></span> DAILY MARKET SNAPSHOT</span></nav>
   </header>
   <main class="shell">
     <section class="hero">
-      <div><p class="eyebrow">MARKET INTELLIGENCE / DAILY SNAPSHOT</p><h1>Read the market.<br><span class="muted">Understand the movement.</span></h1><p class="intro">A data-driven view of digital asset markets, powered by automated daily updates and transparent technical indicators.</p></div>
-      <div class="hero-stat"><span class="stat-label">GLOBAL MARKET CAP</span><strong id="globalCap">—</strong><span id="globalChange" class="change">Fetching market data</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow">A CLEARER VIEW OF THE MARKET</p>
+        <h1>Make sense of<br><span class="muted">every market move.</span></h1>
+        <p class="intro">Follow digital asset prices, explore recent trends and get a straightforward view of the numbers — all in one place.</p>
+        <a class="hero-link" href="#markets">Explore the markets <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=85" alt="Laptop displaying a business analytics dashboard on a desk">
+        <div class="visual-caption"><span class="caption-icon">↗</span><span><strong>Stay informed</strong><small>Data, trends and useful context</small></span></div>
+      </div>
     </section>
-    <section class="section-head"><div><p class="eyebrow">01 / MARKET OVERVIEW</p><h2>Tracked assets</h2></div><span class="subtle" id="assetCount">— assets</span></section>
-    <section class="asset-grid" id="assetGrid"><div class="loading">Loading market snapshot…</div></section>
-    <section class="analysis-grid">
-      <article class="panel chart-panel"><div class="panel-head"><div><p class="eyebrow">02 / PRICE HISTORY</p><h2>Market performance</h2></div><select id="assetSelect" aria-label="Select asset"><option value="bitcoin">Bitcoin</option><option value="ethereum">Ethereum</option><option value="solana">Solana</option><option value="binancecoin">BNB</option><option value="ripple">XRP</option></select></div><div class="chart-wrap"><canvas id="priceChart" aria-label="Asset price history chart"></canvas></div><p class="chart-note" id="chartNote">Historical prices are loaded from the latest available snapshot.</p></article>
-      <article class="panel signals-panel"><p class="eyebrow">03 / ALGORITHM WATCH</p><h2>Technical signals</h2><p class="subtle">Signals are educational indicators, not financial advice or trade instructions.</p><div id="signalList" class="signal-list"><div class="loading">Calculating indicators…</div></div></article>
+    <section class="market-summary" id="markets">
+      <div class="summary-heading"><div><p class="eyebrow">01 / MARKET OVERVIEW</p><h2>Today's market at a glance</h2></div><span class="updated" id="updatedAt">Checking latest update…</span></div>
+      <div class="global-card"><div><span class="stat-label">TOTAL CRYPTO MARKET CAP</span><strong id="globalCap">—</strong><span id="globalChange" class="change">Fetching market data</span></div><img src="https://images.unsplash.com/photo-1640340434855-6084b1f4901d?auto=format&fit=crop&w=700&q=80" alt="Close-up of a financial market chart on a screen"></div>
+      <div class="section-head"><h3>Popular assets</h3><span class="subtle" id="assetCount">— assets</span></div>
+      <section class="asset-grid" id="assetGrid"><div class="loading">Loading market snapshot…</div></section>
     </section>
-    <section class="panel methodology"><p class="eyebrow">04 / HOW IT WORKS</p><h2>Data in. Insight out.</h2><div class="method-grid"><div><b>01</b><h3>Automated ingestion</h3><p>GitHub Actions runs a scheduled Python job that retrieves public market data and stores a timestamped snapshot.</p></div><div><b>02</b><h3>Algorithmic analysis</h3><p>Simple moving averages and RSI are calculated from historical prices to make momentum easier to inspect.</p></div><div><b>03</b><h3>Visual reporting</h3><p>A responsive JavaScript dashboard turns the latest snapshot into charts, asset cards and transparent signals.</p></div></div></section>
-    <footer><span>MarketPulse · Built as a software engineering portfolio project</span><span>Data source: CoinGecko public API · <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">Source</a></span></footer>
+    <section class="analysis-grid" id="analysis">
+      <article class="panel chart-panel"><div class="panel-head"><div><p class="eyebrow">02 / PRICE HISTORY</p><h2>Follow the trend</h2></div><select id="assetSelect" aria-label="Select asset"><option value="bitcoin">Bitcoin</option><option value="ethereum">Ethereum</option><option value="solana">Solana</option><option value="binancecoin">BNB</option><option value="ripple">XRP</option></select></div><div class="chart-wrap"><canvas id="priceChart" aria-label="Asset price history chart"></canvas></div><p class="chart-note" id="chartNote">Historical prices are loaded from the latest available snapshot.</p></article>
+      <article class="panel signals-panel"><p class="eyebrow">03 / MARKET MOMENTUM</p><h2>Technical signals</h2><p class="subtle">A quick reading of recent price momentum, based on moving averages and RSI.</p><div id="signalList" class="signal-list"><div class="loading">Calculating indicators…</div></div></article>
+    </section>
+    <section class="about-section" id="about"><div class="about-heading"><p class="eyebrow">04 / BEHIND THE NUMBERS</p><h2>Useful information,<br><span class="muted">without the noise.</span></h2><p>MarketPulse brings together a few practical tools to help make daily market movements easier to follow.</p></div><div class="feature-grid"><article class="feature-card"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Colourful charts and data visualisations on a monitor"><div><span>01</span><h3>Daily market data</h3><p>Price and market information is collected automatically and saved in a daily snapshot.</p></div></article><article class="feature-card"><img src="https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=800&q=80" alt="Person reviewing financial information at a desk"><div><span>02</span><h3>Clear trend indicators</h3><p>Moving averages and RSI help put recent price movements into context.</p></div></article><article class="feature-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Developer working at a laptop"><div><span>03</span><h3>Built to keep improving</h3><p>A practical combination of web development, data processing and tested Java algorithms.</p></div></article></div></section>
+    <footer><span>MarketPulse · A market data and analytics project</span><span>Data source: CoinGecko public API · <a href="https://www.coingecko.com/" target="_blank" rel="noreferrer">View source</a></span></footer>
   </main>
   <script src="assets/js/app.js"></script>
 </body>
